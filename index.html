@@ -6,7 +6,7 @@
 <title>فون ستور | موبايلات وإكسسوارات</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial}
-body{background:#06121f;color:#fff}
+body{background:#06121f;color:#fff;line-height:1.7}
 header{position:sticky;top:0;background:#0b1e33;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:9;border-bottom:2px solid #00c2ff}
 .logo{font-size:24px;font-weight:bold}.logo span{color:#00c2ff}
 .cartBtn{background:#00c2ff;border:0;padding:10px 16px;border-radius:25px;font-weight:bold;cursor:pointer}
@@ -20,17 +20,22 @@ header{position:sticky;top:0;background:#0b1e33;padding:14px 18px;display:flex;j
 .cats button.on{background:#00c2ff;color:#000;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px;padding:0 16px 40px;max-width:1100px;margin:auto}
 .card{background:#0e2438;border:1px solid #1e4a6b;border-radius:16px;overflow:hidden;text-align:center;position:relative;padding-bottom:16px}
-.card img{width:100%;height:165px;object-fit:cover}
+.card img{width:100%;height:165px;object-fit:cover;display:block}
 .badge{position:absolute;top:10px;right:10px;background:#e63946;color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.card h3{font-size:17px;margin:12px 8px 5px}
-.spec{color:#9fc3d9;font-size:13px;margin-bottom:8px}
+.card h3{font-size:17px;margin:12px 8px 2px}
+.spec{color:#9fc3d9;font-size:13px}
 .old{color:#7d99ad;text-decoration:line-through;font-size:14px}
-.price{color:#00c2ff;font-size:20px;font-weight:bold}
-.inst{color:#7ee787;font-size:13px;margin:5px 0 12px}
-.card select{width:86%;padding:9px;margin-bottom:8px;border-radius:9px;background:#06121f;color:#fff;border:1px solid #1e4a6b}
-.add{width:86%;background:#00c2ff;border:0;padding:11px;border-radius:10px;font-weight:bold;cursor:pointer}
+.price{color:#00c2ff;font-size:21px;font-weight:bold}
+.inst{color:#7ee787;font-size:13px;margin-bottom:12px}
+.opts{display:flex;gap:7px;justify-content:center;margin-bottom:10px;flex-wrap:wrap;padding:0 8px}
+.opts button{background:#06121f;color:#cfe8f5;border:1px solid #1e4a6b;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px}
+.opts button.on{background:#00c2ff;color:#000;font-weight:bold;border-color:#00c2ff}
+.dots{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid #1e4a6b;cursor:pointer;padding:0}
+.dot.on{border-color:#00c2ff;transform:scale(1.2)}
+.add{width:86%;background:#00c2ff;border:0;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
 .maint{max-width:560px;margin:0 auto 45px;background:#0e2438;border:1px solid #00c2ff;border-radius:18px;padding:26px;text-align:center}
-.maint h2{margin-bottom:8px}.maint p{color:#9fc3d9;margin-bottom:16px}
+.maint p{color:#9fc3d9;margin-bottom:16px}
 .maint input,.maint select{width:100%;padding:13px;margin-bottom:12px;border-radius:11px;border:1px solid #1e4a6b;background:#06121f;color:#fff}
 .maint button{width:100%;background:#25d366;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
 footer{text-align:center;padding:28px;color:#7d99ad;border-top:1px solid #1e4a6b}
@@ -100,32 +105,42 @@ const products=[
 {name:"Apple Watch",spec:"45 مم | GPS",price:16000,cat:"watch",img:IMG.watch},
 {name:"ساعة سمارت",spec:"مكالمات وقياس نبض",price:1800,old:2400,cat:"watch",img:IMG.watch2}
 ];
-let cart=[],current=products;
-const fmt=n=>n.toLocaleString('ar-EG');
+const ST=[[128,-4000],[256,0],[512,5000]];
+const CL=[["أسود","#111"],["أبيض","#f5f5f5"],["أزرق","#2563eb"],["دهبي","#d4a017"]];
+let cart=[],current=products,choice={};
+const fmt=n=>n.toLocaleString('en-US');
 function draw(list){
-current=list;
-grid.innerHTML=list.length?list.map((p,i)=>`
-<div class="card">${p.old?'<div class="badge">عرض 🔥</div>':''}
+current=list;choice={};
+grid.innerHTML=list.length?list.map((p,i)=>{
+choice[i]={st:256,off:0,cl:"أسود"};
+return `<div class="card">${p.old?'<div class="badge">عرض 🔥</div>':''}
 <img src="${p.img}"><h3>${p.name}</h3><div class="spec">${p.spec}</div>
 ${p.old?`<div class="old">${fmt(p.old)} جنيه</div>`:''}
 <div class="price" id="pr${i}">${fmt(p.price)} جنيه</div>
 <div class="inst" id="ins${i}">أو ${fmt(Math.round(p.price/12))} جنيه × 12 شهر</div>
-${p.var?`<select id="st${i}" onchange="upd(${i})">
-<option value="0">128 جيجا</option><option value="4000" selected>256 جيجا</option>
-<option value="9000">512 جيجا</option></select>
-<select id="cl${i}"><option>أسود</option><option>أبيض</option><option>أزرق</option><option>دهبي</option></select>`:''}
-<button class="add" onclick="add(${i})">ضيف للسلة 🛒</button></div>`).join(''):'<p style="text-align:center;color:#9fc3d9">مفيش نتائج</p>';
+${p.var?`<div class="opts">${ST.map(s=>`<button class="${s[0]===256?'on':''}" onclick="setSt(${i},${s[0]},${s[1]},this)">${s[0]} جيجا</button>`).join('')}</div>
+<div class="dots">${CL.map(c=>`<button class="dot ${c[0]==='أسود'?'on':''}" style="background:${c[1]}" title="${c[0]}" onclick="setCl(${i},'${c[0]}',this)"></button>`).join('')}</div>`:''}
+<button class="add" onclick="add(${i})">ضيف للسلة 🛒</button></div>`;}).join(''):'<p style="text-align:center;color:#9fc3d9">مفيش نتائج</p>';
 }
-function upd(i){let p=current[i],v=p.price+ +document.getElementById('st'+i).value-4000;
+function setSt(i,st,off,btn){
+choice[i].st=st;choice[i].off=off;
+btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+btn.classList.add('on');
+let v=current[i].price+off;
 document.getElementById('pr'+i).innerText=fmt(v)+' جنيه';
-document.getElementById('ins'+i).innerText='أو '+fmt(Math.round(v/12))+' جنيه × 12 شهر';}
+document.getElementById('ins'+i).innerText='أو '+fmt(Math.round(v/12))+' جنيه × 12 شهر';
+}
+function setCl(i,cl,btn){
+choice[i].cl=cl;
+btn.parentElement.querySelectorAll('.dot').forEach(b=>b.classList.remove('on'));
+btn.classList.add('on');
+}
 function filter(cat,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));
 btn.classList.add('on');draw(cat==='all'?products:products.filter(p=>p.cat===cat));}
 function search(){let q=document.getElementById('q').value.toLowerCase();
 draw(products.filter(p=>p.name.toLowerCase().includes(q)));}
 function add(i){let p=current[i],extra='',price=p.price;
-if(p.var){let st=document.getElementById('st'+i);price+=+st.value-4000;
-extra=' '+st.options[st.selectedIndex].text+' '+document.getElementById('cl'+i).value;}
+if(p.var){price+=choice[i].off;extra=' '+choice[i].st+' جيجا '+choice[i].cl;}
 cart.push({name:p.name+extra,price});count.innerText=cart.length;alert('اتضاف للسلة ✅');}
 function openCart(){modal.style.display='block';
 items.innerHTML=cart.length?cart.map((c,i)=>`<div class="item"><span>${c.name}</span><span>${fmt(c.price)} جنيه <a href="#" onclick="del(${i});return false">❌</a></span></div>`).join(''):'السلة فاضية';
