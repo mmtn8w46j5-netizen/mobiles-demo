@@ -39,6 +39,7 @@ header{position:sticky;top:0;background:#0b1e33;padding:14px 18px;display:flex;j
 .maint input,.maint select{width:100%;padding:13px;margin-bottom:12px;border-radius:11px;border:1px solid #1e4a6b;background:#06121f;color:#fff}
 .maint button{width:100%;background:#25d366;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
 footer{text-align:center;padding:28px;color:#7d99ad;border-top:1px solid #1e4a6b}
+footer a{color:#00c2ff;text-decoration:none}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;padding:18px}
 .box{background:#0e2438;max-width:430px;margin:35px auto;border-radius:18px;padding:22px}
 .item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1e4a6b;font-size:14px}
@@ -75,7 +76,7 @@ footer{text-align:center;padding:28px;color:#7d99ad;border-top:1px solid #1e4a6b
 </select>
 <button onclick="maint()">ابعت طلب الصيانة واتساب 💬</button>
 </section>
-<footer>فون ستور © 2026 | نموذج من Black Logic</footer>
+<footer>فون ستور © 2026 | نموذج من Black Logic<br><a href="admin.html">⚙️ لوحة التحكم</a></footer>
 <div class="modal" id="modal"><div class="box">
 <h2>🛒 سلة الطلب</h2><div id="items"></div>
 <div class="total" id="total"></div>
@@ -93,7 +94,7 @@ buds:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",
 head:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
 watch:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500",
 watch2:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"};
-const products=[
+let products=[
 {name:"iPhone 16 Pro",spec:"تيتانيوم | كاميرا 48MP",price:65000,old:72000,cat:"phone",img:IMG.iphone,var:1},
 {name:"Samsung S25 Ultra",spec:"قلم | زوم 100x",price:58000,cat:"phone",img:IMG.samsung,var:1},
 {name:"Xiaomi 14",spec:"كاميرا لايكا",price:32000,old:36000,cat:"phone",img:IMG.phone,var:1},
@@ -105,6 +106,7 @@ const products=[
 {name:"Apple Watch",spec:"45 مم | GPS",price:16000,cat:"watch",img:IMG.watch},
 {name:"ساعة سمارت",spec:"مكالمات وقياس نبض",price:1800,old:2400,cat:"watch",img:IMG.watch2}
 ];
+try{let sv=JSON.parse(localStorage.getItem('mobiles_products'));if(sv&&sv.length)products=sv;}catch(e){}
 const ST=[[128,-4000],[256,0],[512,5000]];
 const CL=[["أسود","#111"],["أبيض","#f5f5f5"],["أزرق","#2563eb"],["دهبي","#d4a017"]];
 let cart=[],current=products,choice={};
@@ -114,7 +116,7 @@ current=list;choice={};
 grid.innerHTML=list.length?list.map((p,i)=>{
 choice[i]={st:256,off:0,cl:"أسود"};
 return `<div class="card">${p.old?'<div class="badge">عرض 🔥</div>':''}
-<img src="${p.img}"><h3>${p.name}</h3><div class="spec">${p.spec}</div>
+<img src="${p.img}"><h3>${p.name}</h3><div class="spec">${p.spec||''}</div>
 ${p.old?`<div class="old">${fmt(p.old)} جنيه</div>`:''}
 <div class="price" id="pr${i}">${fmt(p.price)} جنيه</div>
 <div class="inst" id="ins${i}">أو ${fmt(Math.round(p.price/12))} جنيه × 12 شهر</div>
