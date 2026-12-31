@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فون ستور | موبايلات وإكسسوارات</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial}
+body{background:#0d0d14;color:#fff}
+header{position:sticky;top:0;background:#151522;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:9;border-bottom:2px solid #d4a017}
+.logo{font-size:24px;font-weight:bold}.logo span{color:#d4a017}
+.cartBtn{background:#d4a017;border:0;padding:10px 16px;border-radius:25px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:45px 18px;background:linear-gradient(135deg,#151522,#2a2105)}
+.hero h1{font-size:34px;margin-bottom:10px}.hero h1 span{color:#d4a017}
+.hero p{color:#ccc}
+.cats{display:flex;gap:10px;justify-content:center;padding:22px 12px;flex-wrap:wrap}
+.cats button{background:#1c1c2b;color:#fff;border:1px solid #333;padding:10px 20px;border-radius:25px;cursor:pointer}
+.cats button.on{background:#d4a017;color:#000;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px;padding:0 16px 40px;max-width:1100px;margin:auto}
+.card{background:#171724;border:1px solid #2b2b3d;border-radius:16px;padding:18px;text-align:center}
+.card .ic{font-size:58px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card .spec{color:#999;font-size:13px;margin-bottom:10px}
+.price{color:#d4a017;font-size:20px;font-weight:bold}
+.inst{color:#7ee787;font-size:13px;margin:5px 0 14px}
+.add{width:100%;background:#d4a017;border:0;padding:11px;border-radius:10px;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:28px;color:#888;border-top:1px solid #2b2b3d}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:20;padding:18px}
+.box{background:#171724;max-width:430px;margin:40px auto;border-radius:18px;padding:22px}
+.box h2{margin-bottom:16px}
+.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2b2b3d}
+input{width:100%;padding:12px;margin-top:12px;border-radius:10px;border:1px solid #333;background:#0d0d14;color:#fff}
+.send{width:100%;background:#25d366;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:16px;cursor:pointer}
+.close{width:100%;background:none;border:0;color:#aaa;padding:12px;cursor:pointer}
+.total{font-size:19px;font-weight:bold;margin-top:14px;color:#d4a017}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">📱 فون <span>ستور</span></div>
+<button class="cartBtn" onclick="openCart()">🛒 السلة (<span id="count">0</span>)</button>
+</header>
+<section class="hero">
+<h1>أحدث الموبايلات <span>بالتقسيط</span></h1>
+<p>اختار موبايلك واطلبه واتساب، والتوصيل لحد باب البيت</p>
+</section>
+<div class="cats">
+<button class="on" onclick="filter('all',this)">الكل</button>
+<button onclick="filter('phone',this)">📱 موبايلات</button>
+<button onclick="filter('acc',this)">🎧 إكسسوارات</button>
+<button onclick="filter('watch',this)">⌚ ساعات</button>
+</div>
+<div class="grid" id="grid"></div>
+<footer>فون ستور © 2026 | نموذج من Black Logic</footer>
+<div class="modal" id="modal">
+<div class="box">
+<h2>🛒 سلة الطلب</h2>
+<div id="items"></div>
+<div class="total" id="total"></div>
+<input id="name" placeholder="الاسم">
+<input id="addr" placeholder="العنوان">
+<button class="send" onclick="send()">إرسال الطلب واتساب 💬</button>
+<button class="close" onclick="closeCart()">إغلاق</button>
+</div>
+</div>
+<script>
+const products=[
+{name:"iPhone 16 Pro",spec:"256 جيجا | تيتانيوم",price:65000,cat:"phone",ic:"📱"},
+{name:"Samsung S25 Ultra",spec:"512 جيجا | قلم",price:58000,cat:"phone",ic:"📱"},
+{name:"Xiaomi 14",spec:"256 جيجا | كاميرا لايكا",price:32000,cat:"phone",ic:"📱"},
+{name:"Realme 13 Pro",spec:"256 جيجا",price:18500,cat:"phone",ic:"📱"},
+{name:"Oppo Reno 12",spec:"256 جيجا",price:21000,cat:"phone",ic:"📱"},
+{name:"Infinix Hot 50",spec:"128 جيجا",price:9500,cat:"phone",ic:"📱"},
+{name:"AirPods Pro",spec:"إلغاء ضوضاء",price:8500,cat:"acc",ic:"🎧"},
+{name:"سماعة بلوتوث",spec:"بطارية 30 ساعة",price:1200,cat:"acc",ic:"🎧"},
+{name:"شاحن سريع 65W",spec:"شحن في 40 دقيقة",price:650,cat:"acc",ic:"🔌"},
+{name:"جراب حماية",spec:"ضد الصدمات",price:250,cat:"acc",ic:"🛡️"},
+{name:"Apple Watch",spec:"45 مم | GPS",price:16000,cat:"watch",ic:"⌚"},
+{name:"ساعة سمارت",spec:"مكالمات وقياس نبض",price:1800,cat:"watch",ic:"⌚"}
+];
+let cart=[];
+function fmt(n){return n.toLocaleString('ar-EG')}
+function draw(list){
+document.getElementById('grid').innerHTML=list.map(p=>`
+<div class="card"><div class="ic">${p.ic}</div><h3>${p.name}</h3>
+<div class="spec">${p.spec}</div><div class="price">${fmt(p.price)} جنيه</div>
+<div class="inst">أو ${fmt(Math.round(p.price/12))} جنيه × 12 شهر</div>
+<button class="add" onclick="add('${p.name}',${p.price})">ضيف للسلة 🛒</button></div>`).join('');
+}
+function filter(cat,btn){
+document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));
+btn.classList.add('on');
+draw(cat==='all'?products:products.filter(p=>p.cat===cat));
+}
+function add(name,price){cart.push({name,price});document.getElementById('count').innerText=cart.length;alert('اتضاف '+name+' للسلة ✅')}
+function openCart(){
+document.getElementById('modal').style.display='block';
+document.getElementById('items').innerHTML=cart.length?cart.map((c,i)=>`<div class="item"><span>${c.name}</span><span>${fmt(c.price)} جنيه <a href="#" onclick="del(${i});return false">❌</a></span></div>`).join(''):'السلة فاضية';
+document.getElementById('total').innerText='الإجمالي: '+fmt(cart.reduce((s,c)=>s+c.price,0))+' جنيه';
+}
+function del(i){cart.splice(i,1);document.getElementById('count').innerText=cart.length;openCart()}
+function closeCart(){document.getElementById('modal').style.display='none'}
+function send(){
+if(!cart.length)return alert('السلة فاضية');
+let msg='طلب جديد من فون ستور:%0A'+cart.map(c=>'- '+c.name+' : '+fmt(c.price)+' جنيه').join('%0A');
+msg+='%0Aالإجمالي: '+fmt(cart.reduce((s,c)=>s+c.price,0))+' جنيه';
+msg+='%0Aالاسم: '+document.getElementById('name').value+'%0Aالعنوان: '+document.getElementById('addr').value;
+window.open('https://wa.me/201000000000?text='+msg);
+}
+draw(products);
+</script>
+</body>
+</html>
