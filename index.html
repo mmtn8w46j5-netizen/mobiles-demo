@@ -6,33 +6,41 @@
 <title>فون ستور | موبايلات وإكسسوارات</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial}
-body{background:#0d0d14;color:#fff}
-header{position:sticky;top:0;background:#151522;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:9;border-bottom:2px solid #d4a017}
-.logo{font-size:24px;font-weight:bold}.logo span{color:#d4a017}
-.cartBtn{background:#d4a017;border:0;padding:10px 16px;border-radius:25px;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:45px 18px;background:linear-gradient(135deg,#151522,#2a2105)}
-.hero h1{font-size:34px;margin-bottom:10px}.hero h1 span{color:#d4a017}
-.hero p{color:#ccc}
+body{background:#06121f;color:#fff}
+header{position:sticky;top:0;background:#0b1e33;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:9;border-bottom:2px solid #00c2ff}
+.logo{font-size:24px;font-weight:bold}.logo span{color:#00c2ff}
+.cartBtn{background:#00c2ff;border:0;padding:10px 16px;border-radius:25px;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:45px 18px;background:linear-gradient(135deg,#0b1e33,#003049)}
+.hero h1{font-size:34px;margin-bottom:10px}.hero h1 span{color:#00c2ff}
+.hero p{color:#cfe8f5}
+.search{max-width:520px;margin:22px auto 0}
+.search input{width:100%;padding:14px 18px;border-radius:30px;border:1px solid #00c2ff;background:#06121f;color:#fff;font-size:16px;text-align:center}
 .cats{display:flex;gap:10px;justify-content:center;padding:22px 12px;flex-wrap:wrap}
-.cats button{background:#1c1c2b;color:#fff;border:1px solid #333;padding:10px 20px;border-radius:25px;cursor:pointer}
-.cats button.on{background:#d4a017;color:#000;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px;padding:0 16px 40px;max-width:1100px;margin:auto}
-.card{background:#171724;border:1px solid #2b2b3d;border-radius:16px;padding:18px;text-align:center}
-.card .ic{font-size:58px;margin-bottom:12px}
-.card h3{font-size:17px;margin-bottom:6px}
-.card .spec{color:#999;font-size:13px;margin-bottom:10px}
-.price{color:#d4a017;font-size:20px;font-weight:bold}
-.inst{color:#7ee787;font-size:13px;margin:5px 0 14px}
-.add{width:100%;background:#d4a017;border:0;padding:11px;border-radius:10px;font-weight:bold;cursor:pointer}
-footer{text-align:center;padding:28px;color:#888;border-top:1px solid #2b2b3d}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:20;padding:18px}
-.box{background:#171724;max-width:430px;margin:40px auto;border-radius:18px;padding:22px}
-.box h2{margin-bottom:16px}
-.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2b2b3d}
-input{width:100%;padding:12px;margin-top:12px;border-radius:10px;border:1px solid #333;background:#0d0d14;color:#fff}
+.cats button{background:#102a44;color:#fff;border:1px solid #1e4a6b;padding:10px 20px;border-radius:25px;cursor:pointer}
+.cats button.on{background:#00c2ff;color:#000;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px;padding:0 16px 40px;max-width:1100px;margin:auto}
+.card{background:#0e2438;border:1px solid #1e4a6b;border-radius:16px;overflow:hidden;text-align:center;position:relative;padding-bottom:16px}
+.card img{width:100%;height:165px;object-fit:cover}
+.badge{position:absolute;top:10px;right:10px;background:#e63946;color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.card h3{font-size:17px;margin:12px 8px 5px}
+.spec{color:#9fc3d9;font-size:13px;margin-bottom:8px}
+.old{color:#7d99ad;text-decoration:line-through;font-size:14px}
+.price{color:#00c2ff;font-size:20px;font-weight:bold}
+.inst{color:#7ee787;font-size:13px;margin:5px 0 12px}
+.card select{width:86%;padding:9px;margin-bottom:8px;border-radius:9px;background:#06121f;color:#fff;border:1px solid #1e4a6b}
+.add{width:86%;background:#00c2ff;border:0;padding:11px;border-radius:10px;font-weight:bold;cursor:pointer}
+.maint{max-width:560px;margin:0 auto 45px;background:#0e2438;border:1px solid #00c2ff;border-radius:18px;padding:26px;text-align:center}
+.maint h2{margin-bottom:8px}.maint p{color:#9fc3d9;margin-bottom:16px}
+.maint input,.maint select{width:100%;padding:13px;margin-bottom:12px;border-radius:11px;border:1px solid #1e4a6b;background:#06121f;color:#fff}
+.maint button{width:100%;background:#25d366;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+footer{text-align:center;padding:28px;color:#7d99ad;border-top:1px solid #1e4a6b}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;padding:18px}
+.box{background:#0e2438;max-width:430px;margin:35px auto;border-radius:18px;padding:22px}
+.item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1e4a6b;font-size:14px}
+.box input{width:100%;padding:12px;margin-top:12px;border-radius:10px;border:1px solid #1e4a6b;background:#06121f;color:#fff}
 .send{width:100%;background:#25d366;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:16px;cursor:pointer}
-.close{width:100%;background:none;border:0;color:#aaa;padding:12px;cursor:pointer}
-.total{font-size:19px;font-weight:bold;margin-top:14px;color:#d4a017}
+.close{width:100%;background:none;border:0;color:#9fc3d9;padding:12px;cursor:pointer}
+.total{font-size:19px;font-weight:bold;margin-top:14px;color:#00c2ff}
 </style>
 </head>
 <body>
@@ -43,6 +51,7 @@ input{width:100%;padding:12px;margin-top:12px;border-radius:10px;border:1px soli
 <section class="hero">
 <h1>أحدث الموبايلات <span>بالتقسيط</span></h1>
 <p>اختار موبايلك واطلبه واتساب، والتوصيل لحد باب البيت</p>
+<div class="search"><input id="q" placeholder="🔍 دور على موبايل..." oninput="search()"></div>
 </section>
 <div class="cats">
 <button class="on" onclick="filter('all',this)">الكل</button>
@@ -51,62 +60,84 @@ input{width:100%;padding:12px;margin-top:12px;border-radius:10px;border:1px soli
 <button onclick="filter('watch',this)">⌚ ساعات</button>
 </div>
 <div class="grid" id="grid"></div>
+<section class="maint">
+<h2>🔧 قسم الصيانة</h2>
+<p>موبايلك فيه مشكلة؟ ابعتلنا العطل وهنرد عليك بالتكلفة</p>
+<input id="mModel" placeholder="نوع الموبايل">
+<select id="mFault">
+<option>شاشة مكسورة</option><option>بطارية</option><option>سوفت وير</option>
+<option>مش بيشحن</option><option>كاميرا</option><option>عطل تاني</option>
+</select>
+<button onclick="maint()">ابعت طلب الصيانة واتساب 💬</button>
+</section>
 <footer>فون ستور © 2026 | نموذج من Black Logic</footer>
-<div class="modal" id="modal">
-<div class="box">
-<h2>🛒 سلة الطلب</h2>
-<div id="items"></div>
+<div class="modal" id="modal"><div class="box">
+<h2>🛒 سلة الطلب</h2><div id="items"></div>
 <div class="total" id="total"></div>
-<input id="name" placeholder="الاسم">
-<input id="addr" placeholder="العنوان">
+<input id="name" placeholder="الاسم"><input id="addr" placeholder="العنوان">
 <button class="send" onclick="send()">إرسال الطلب واتساب 💬</button>
 <button class="close" onclick="closeCart()">إغلاق</button>
-</div>
-</div>
+</div></div>
 <script>
+const IMG={
+iphone:"https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500",
+samsung:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500",
+phone:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+phone2:"https://images.unsplash.com/photo-1592750475338-74cb14b21085?w=500",
+buds:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",
+head:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",
+watch:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500",
+watch2:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"};
 const products=[
-{name:"iPhone 16 Pro",spec:"256 جيجا | تيتانيوم",price:65000,cat:"phone",ic:"📱"},
-{name:"Samsung S25 Ultra",spec:"512 جيجا | قلم",price:58000,cat:"phone",ic:"📱"},
-{name:"Xiaomi 14",spec:"256 جيجا | كاميرا لايكا",price:32000,cat:"phone",ic:"📱"},
-{name:"Realme 13 Pro",spec:"256 جيجا",price:18500,cat:"phone",ic:"📱"},
-{name:"Oppo Reno 12",spec:"256 جيجا",price:21000,cat:"phone",ic:"📱"},
-{name:"Infinix Hot 50",spec:"128 جيجا",price:9500,cat:"phone",ic:"📱"},
-{name:"AirPods Pro",spec:"إلغاء ضوضاء",price:8500,cat:"acc",ic:"🎧"},
-{name:"سماعة بلوتوث",spec:"بطارية 30 ساعة",price:1200,cat:"acc",ic:"🎧"},
-{name:"شاحن سريع 65W",spec:"شحن في 40 دقيقة",price:650,cat:"acc",ic:"🔌"},
-{name:"جراب حماية",spec:"ضد الصدمات",price:250,cat:"acc",ic:"🛡️"},
-{name:"Apple Watch",spec:"45 مم | GPS",price:16000,cat:"watch",ic:"⌚"},
-{name:"ساعة سمارت",spec:"مكالمات وقياس نبض",price:1800,cat:"watch",ic:"⌚"}
+{name:"iPhone 16 Pro",spec:"تيتانيوم | كاميرا 48MP",price:65000,old:72000,cat:"phone",img:IMG.iphone,var:1},
+{name:"Samsung S25 Ultra",spec:"قلم | زوم 100x",price:58000,cat:"phone",img:IMG.samsung,var:1},
+{name:"Xiaomi 14",spec:"كاميرا لايكا",price:32000,old:36000,cat:"phone",img:IMG.phone,var:1},
+{name:"Realme 13 Pro",spec:"شاشة منحنية",price:18500,cat:"phone",img:IMG.phone2,var:1},
+{name:"Oppo Reno 12",spec:"كاميرا سيلفي 50MP",price:21000,cat:"phone",img:IMG.phone,var:1},
+{name:"Infinix Hot 50",spec:"بطارية 5000",price:9500,old:11000,cat:"phone",img:IMG.phone2,var:1},
+{name:"AirPods Pro",spec:"إلغاء ضوضاء",price:8500,cat:"acc",img:IMG.buds},
+{name:"سماعة بلوتوث",spec:"بطارية 30 ساعة",price:1200,old:1600,cat:"acc",img:IMG.head},
+{name:"Apple Watch",spec:"45 مم | GPS",price:16000,cat:"watch",img:IMG.watch},
+{name:"ساعة سمارت",spec:"مكالمات وقياس نبض",price:1800,old:2400,cat:"watch",img:IMG.watch2}
 ];
-let cart=[];
-function fmt(n){return n.toLocaleString('ar-EG')}
+let cart=[],current=products;
+const fmt=n=>n.toLocaleString('ar-EG');
 function draw(list){
-document.getElementById('grid').innerHTML=list.map(p=>`
-<div class="card"><div class="ic">${p.ic}</div><h3>${p.name}</h3>
-<div class="spec">${p.spec}</div><div class="price">${fmt(p.price)} جنيه</div>
-<div class="inst">أو ${fmt(Math.round(p.price/12))} جنيه × 12 شهر</div>
-<button class="add" onclick="add('${p.name}',${p.price})">ضيف للسلة 🛒</button></div>`).join('');
+current=list;
+grid.innerHTML=list.length?list.map((p,i)=>`
+<div class="card">${p.old?'<div class="badge">عرض 🔥</div>':''}
+<img src="${p.img}"><h3>${p.name}</h3><div class="spec">${p.spec}</div>
+${p.old?`<div class="old">${fmt(p.old)} جنيه</div>`:''}
+<div class="price" id="pr${i}">${fmt(p.price)} جنيه</div>
+<div class="inst" id="ins${i}">أو ${fmt(Math.round(p.price/12))} جنيه × 12 شهر</div>
+${p.var?`<select id="st${i}" onchange="upd(${i})">
+<option value="0">128 جيجا</option><option value="4000" selected>256 جيجا</option>
+<option value="9000">512 جيجا</option></select>
+<select id="cl${i}"><option>أسود</option><option>أبيض</option><option>أزرق</option><option>دهبي</option></select>`:''}
+<button class="add" onclick="add(${i})">ضيف للسلة 🛒</button></div>`).join(''):'<p style="text-align:center;color:#9fc3d9">مفيش نتائج</p>';
 }
-function filter(cat,btn){
-document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));
-btn.classList.add('on');
-draw(cat==='all'?products:products.filter(p=>p.cat===cat));
-}
-function add(name,price){cart.push({name,price});document.getElementById('count').innerText=cart.length;alert('اتضاف '+name+' للسلة ✅')}
-function openCart(){
-document.getElementById('modal').style.display='block';
-document.getElementById('items').innerHTML=cart.length?cart.map((c,i)=>`<div class="item"><span>${c.name}</span><span>${fmt(c.price)} جنيه <a href="#" onclick="del(${i});return false">❌</a></span></div>`).join(''):'السلة فاضية';
-document.getElementById('total').innerText='الإجمالي: '+fmt(cart.reduce((s,c)=>s+c.price,0))+' جنيه';
-}
-function del(i){cart.splice(i,1);document.getElementById('count').innerText=cart.length;openCart()}
-function closeCart(){document.getElementById('modal').style.display='none'}
-function send(){
-if(!cart.length)return alert('السلة فاضية');
-let msg='طلب جديد من فون ستور:%0A'+cart.map(c=>'- '+c.name+' : '+fmt(c.price)+' جنيه').join('%0A');
-msg+='%0Aالإجمالي: '+fmt(cart.reduce((s,c)=>s+c.price,0))+' جنيه';
-msg+='%0Aالاسم: '+document.getElementById('name').value+'%0Aالعنوان: '+document.getElementById('addr').value;
-window.open('https://wa.me/201000000000?text='+msg);
-}
+function upd(i){let p=current[i],v=p.price+ +document.getElementById('st'+i).value-4000;
+document.getElementById('pr'+i).innerText=fmt(v)+' جنيه';
+document.getElementById('ins'+i).innerText='أو '+fmt(Math.round(v/12))+' جنيه × 12 شهر';}
+function filter(cat,btn){document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('on'));
+btn.classList.add('on');draw(cat==='all'?products:products.filter(p=>p.cat===cat));}
+function search(){let q=document.getElementById('q').value.toLowerCase();
+draw(products.filter(p=>p.name.toLowerCase().includes(q)));}
+function add(i){let p=current[i],extra='',price=p.price;
+if(p.var){let st=document.getElementById('st'+i);price+=+st.value-4000;
+extra=' '+st.options[st.selectedIndex].text+' '+document.getElementById('cl'+i).value;}
+cart.push({name:p.name+extra,price});count.innerText=cart.length;alert('اتضاف للسلة ✅');}
+function openCart(){modal.style.display='block';
+items.innerHTML=cart.length?cart.map((c,i)=>`<div class="item"><span>${c.name}</span><span>${fmt(c.price)} جنيه <a href="#" onclick="del(${i});return false">❌</a></span></div>`).join(''):'السلة فاضية';
+total.innerText='الإجمالي: '+fmt(cart.reduce((s,c)=>s+c.price,0))+' جنيه';}
+function del(i){cart.splice(i,1);count.innerText=cart.length;openCart();}
+function closeCart(){modal.style.display='none';}
+function send(){if(!cart.length)return alert('السلة فاضية');
+let m='طلب جديد من فون ستور:%0A'+cart.map(c=>'- '+c.name+' : '+fmt(c.price)+' جنيه').join('%0A');
+m+='%0Aالإجمالي: '+fmt(cart.reduce((s,c)=>s+c.price,0))+' جنيه%0Aالاسم: '+name.value+'%0Aالعنوان: '+addr.value;
+window.open('https://wa.me/201000000000?text='+m);}
+function maint(){let m='طلب صيانة:%0Aالموبايل: '+mModel.value+'%0Aالعطل: '+mFault.value;
+window.open('https://wa.me/201000000000?text='+m);}
 draw(products);
 </script>
 </body>
