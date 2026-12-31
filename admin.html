@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم فون ستور</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial}
+body{background:#06121f;color:#fff;padding:20px;line-height:1.7}
+h1{text-align:center;margin-bottom:6px}h1 span{color:#00c2ff}
+p{text-align:center;color:#9fc3d9;margin-bottom:22px}
+.box{max-width:560px;margin:0 auto 24px;background:#0e2438;border:1px solid #1e4a6b;border-radius:16px;padding:22px}
+.box h2{margin-bottom:14px;font-size:19px}
+input,select{width:100%;padding:12px;margin-bottom:11px;border-radius:10px;border:1px solid #1e4a6b;background:#06121f;color:#fff}
+button{width:100%;background:#00c2ff;border:0;padding:13px;border-radius:11px;font-weight:bold;font-size:15px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #1e4a6b;font-size:14px}
+.row b{color:#00c2ff}
+.del{background:#e63946;color:#fff;border:0;width:auto;padding:7px 14px;border-radius:9px;cursor:pointer}
+.reset{background:none;border:1px solid #e63946;color:#e63946;margin-top:14px}
+a{color:#00c2ff;display:block;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<h1>⚙️ لوحة تحكم <span>فون ستور</span></h1>
+<p>ضيف منتجات وعدل الأسعار، والتغيير بيظهر في الموقع على طول</p>
+<div class="box">
+<h2>➕ إضافة منتج</h2>
+<input id="n" placeholder="اسم المنتج">
+<input id="s" placeholder="وصف قصير">
+<input id="p" type="number" placeholder="السعر">
+<input id="o" type="number" placeholder="السعر قبل الخصم (اختياري)">
+<select id="c">
+<option value="phone">📱 موبايل</option>
+<option value="acc">🎧 إكسسوار</option>
+<option value="watch">⌚ ساعة</option>
+</select>
+<input id="im" placeholder="رابط الصورة (اختياري)">
+<button onclick="add()">إضافة المنتج</button>
+</div>
+<div class="box">
+<h2>📦 المنتجات الحالية</h2>
+<div id="list"></div>
+<button class="reset" onclick="resetAll()">رجوع للمنتجات الأصلية</button>
+</div>
+<a href="index.html">← فتح الموقع</a>
+<script>
+const DEF=[
+{name:"iPhone 16 Pro",spec:"تيتانيوم | كاميرا 48MP",price:65000,old:72000,cat:"phone",img:"https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500",var:1},
+{name:"Samsung S25 Ultra",spec:"قلم | زوم 100x",price:58000,cat:"phone",img:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500",var:1},
+{name:"Xiaomi 14",spec:"كاميرا لايكا",price:32000,old:36000,cat:"phone",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",var:1},
+{name:"Realme 13 Pro",spec:"شاشة منحنية",price:18500,cat:"phone",img:"https://images.unsplash.com/photo-1592750475338-74cb14b21085?w=500",var:1},
+{name:"Oppo Reno 12",spec:"كاميرا سيلفي 50MP",price:21000,cat:"phone",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",var:1},
+{name:"Infinix Hot 50",spec:"بطارية 5000",price:9500,old:11000,cat:"phone",img:"https://images.unsplash.com/photo-1592750475338-74cb14b21085?w=500",var:1},
+{name:"AirPods Pro",spec:"إلغاء ضوضاء",price:8500,cat:"acc",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500"},
+{name:"سماعة بلوتوث",spec:"بطارية 30 ساعة",price:1200,old:1600,cat:"acc",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
+{name:"Apple Watch",spec:"45 مم | GPS",price:16000,cat:"watch",img:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500"},
+{name:"ساعة سمارت",spec:"مكالمات وقياس نبض",price:1800,old:2400,cat:"watch",img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500"}
+];
+let items;
+try{items=JSON.parse(localStorage.getItem('mobiles_products'))||DEF;}catch(e){items=DEF;}
+function save(){localStorage.setItem('mobiles_products',JSON.stringify(items));draw();}
+function draw(){
+list.innerHTML=items.map((x,i)=>`<div class="row"><span>${x.name} <b>${x.price.toLocaleString('en-US')} جنيه</b></span><button class="del" onclick="del(${i})">حذف</button></div>`).join('');
+}
+function add(){
+if(!n.value||!p.value)return alert('اكتب الاسم والسعر');
+items.unshift({name:n.value,spec:s.value,price:+p.value,old:o.value?+o.value:undefined,cat:c.value,
+img:im.value||"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",var:c.value==='phone'?1:undefined});
+save();alert('اتضاف ✅ افتح الموقع شوفه');
+n.value=s.value=p.value=o.value=im.value='';
+}
+function del(i){if(confirm('تحذف المنتج ده؟')){items.splice(i,1);save();}}
+function resetAll(){items=DEF;save();alert('رجعنا للأصلي ✅');}
+draw();
+</script>
+</body>
+</html>
